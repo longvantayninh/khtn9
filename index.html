@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKI lớp 9 – Tin học  &amp; Tự luận</title>
+  <title>Ôn tập cuối kỳ I Khoa học tự nhiên 9 (Hóa) – Trắc nghiệm &amp; Tự luận</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -122,15 +122,15 @@
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
       <div class="grid grid-cols-3 gap-2.5 sm:gap-4 lg:w-[520px]">
         <div class="stat-card bg-white rounded-2xl px-4 py-3 text-center border border-slate-100">
-          <div id="statMcqCount" class="text-xl sm:text-2xl font-extrabold text-blue-600">28</div>
+          <div id="statMcqCount" class="text-xl sm:text-2xl font-extrabold text-blue-600">42</div>
           <div class="text-[11px] sm:text-xs font-medium text-slate-500">Câu trắc nghiệm</div>
         </div>
         <div class="stat-card bg-white rounded-2xl px-4 py-3 text-center border border-slate-100">
-          <div id="statEssayCount" class="text-xl sm:text-2xl font-extrabold text-sky-600">5</div>
+          <div id="statEssayCount" class="text-xl sm:text-2xl font-extrabold text-sky-600">10</div>
           <div class="text-[11px] sm:text-xs font-medium text-slate-500">Câu tự luận</div>
         </div>
         <div class="stat-card bg-white rounded-2xl px-4 py-3 text-center border border-slate-100">
-          <div id="statProgressCount" class="text-xl sm:text-2xl font-extrabold text-emerald-600">0/28</div>
+          <div id="statProgressCount" class="text-xl sm:text-2xl font-extrabold text-emerald-600">0/42</div>
           <div id="statProgressLabel" class="text-[11px] sm:text-xs font-medium text-slate-500">Đã trả lời</div>
         </div>
       </div>
@@ -213,7 +213,7 @@
           <span id="subHeaderInfo">HKI lớp 7 NTP • Đã làm: 0/28</span>
         </div>
         <span id="mcqPointsBadge" class="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
-          28 câu • 10 điểm
+          15 câu • 10 điểm
         </span>
       </div>
 
@@ -264,7 +264,7 @@
           <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5">
             <div class="flex items-center justify-between mb-3.5">
               <h2 class="text-sm sm:text-base font-bold text-slate-800">Danh sách câu hỏi</h2>
-              <span id="navAnsweredSummary" class="text-xs font-semibold text-slate-500">0/28 đã chọn</span>
+              <span id="navAnsweredSummary" class="text-xs font-semibold text-slate-500">0/42 đã chọn</span>
             </div>
 
             <!-- Lưới ô số câu hỏi -->
@@ -435,400 +435,521 @@
 
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    const STORAGE_KEY = "longvan_tin9_ck1_quiz_v2";
+    const STORAGE_KEY = "longvan_khtn9_hoa_ck1_quiz_v1";
     const STUDENT_NAME_KEY = "longvan_quiz_student_name";
 
     const DEFAULT_QUIZ_DATA = {
-      "badge": "LUYỆN TẬP • TIN HỌC",
-      "title": "HKI lớp 9 - Cuối kỳ I (2026 - 2027)",
-      "subtitle": "Trung Tâm Tin học Long Vân",
-      "durationMinutes": 60,
-      "mcq": [
-            {
-                  "question": "Khi trích dẫn một đoạn thông tin từ website vào bài báo cáo, học sinh nên",
-                  "options": [
-                        "ghi rõ nguồn tham khảo và tôn trọng quyền tác giả.",
-                        "xóa tên website để bài viết gọn hơn.",
-                        "thay một vài từ rồi nhận là nội dung tự viết.",
-                        "sao chép và phát tán không cần điều kiện."
-                  ],
-                  "answer": 0,
-                  "explanation": "Đáp án đúng là A: ghi rõ nguồn tham khảo và tôn trọng quyền tác giả."
-            },
-            {
-                  "question": "Khi sử dụng thông tin, hình ảnh hoặc sản phẩm số của người khác trên Internet, cách làm nào sau đây phù hợp với quy định về quyền sở hữu trí tuệ?",
-                  "options": [
-                        "Sao chép và đăng lại mà không cần xin phép trong mọi trường hợp.",
-                        "Ghi tên mình vào sản phẩm để tránh bị nhận diện là sao chép.",
-                        "Tôn trọng quyền tác giả, ghi nguồn và xin phép khi cần thiết.",
-                        "Chỉnh sửa một vài chi tiết rồi xem đó là sản phẩm hoàn toàn của mình."
-                  ],
-                  "answer": 2,
-                  "explanation": "Đáp án đúng là C: Tôn trọng quyền tác giả, ghi nguồn và xin phép khi cần thiết."
-            },
-            {
-                  "question": "Hành vi nào sau đây thể hiện việc sử dụng dịch vụ Internet đúng pháp luật và có trách nhiệm?",
-                  "options": [
-                        "Đăng tải thông tin chưa được kiểm chứng để thu hút sự chú ý.",
-                        "Chia sẻ thông tin cá nhân của người khác khi chưa được đồng ý.",
-                        "Sử dụng tài khoản của người khác khi biết mật khẩu.",
-                        "Kiểm tra độ tin cậy của thông tin trước khi chia sẻ."
-                  ],
-                  "answer": 3,
-                  "explanation": "Đáp án đúng là D: Kiểm tra độ tin cậy của thông tin trước khi chia sẻ."
-            },
-            {
-                  "question": "Một bạn tự ý sử dụng ảnh cá nhân của người khác để tạo nội dung giả mạo. Hành vi này có thể",
-                  "options": [
-                        "chỉ làm tăng dung lượng dữ liệu.",
-                        "xâm phạm quyền riêng tư, danh dự và gây hậu quả cho người bị sử dụng ảnh.",
-                        "không liên quan đến pháp luật.",
-                        "được phép nếu ảnh tìm thấy trên mạng."
-                  ],
-                  "answer": 1,
-                  "explanation": "Đáp án đúng là B: xâm phạm quyền riêng tư, danh dự và gây hậu quả cho người bị sử dụng ảnh."
-            },
-            {
-                  "question": "Việc nào sau đây là hành vi thiếu văn hóa trong môi trường số?",
-                  "options": [
-                        "Góp ý lịch sự trong diễn đàn học tập.",
-                        "Chia sẻ tài liệu có ghi nguồn.",
-                        "Đăng bình luận xúc phạm, chế giễu người khác.",
-                        "Báo cáo nội dung độc hại."
-                  ],
-                  "answer": 2,
-                  "explanation": "Đáp án đúng là C: Đăng bình luận xúc phạm, chế giễu người khác."
-            },
-            {
-                  "question": "Tác động tiêu cực nào sau đây có thể xảy ra khi một người sử dụng Internet và thiết bị số quá mức?",
-                  "options": [
-                        "Tăng cường giao tiếp trực tiếp với gia đình.",
-                        "Luôn cải thiện khả năng tập trung trong học tập.",
-                        "Ảnh hưởng sức khỏe, giảm thời gian học tập và giao tiếp trực tiếp.",
-                        "Giúp người dùng tránh hoàn toàn các rủi ro trên mạng."
-                  ],
-                  "answer": 2,
-                  "explanation": "Đáp án đúng là C: Ảnh hưởng sức khỏe, giảm thời gian học tập và giao tiếp trực tiếp."
-            },
-            {
-                  "question": "Khi nhận được một đường liên kết kèm thông báo yêu cầu nhập mật khẩu tài khoản để nhận quà, em nên làm gì?",
-                  "options": [
-                        "Nhập mật khẩu ngay để không bỏ lỡ phần quà.",
-                        "Chuyển liên kết cho bạn bè cùng tham gia.",
-                        "Cung cấp thêm thông tin cá nhân để xác minh.",
-                        "Không truy cập hoặc cung cấp thông tin; kiểm tra nguồn gửi và báo người lớn khi cần."
-                  ],
-                  "answer": 3,
-                  "explanation": "Đáp án đúng là D: Không truy cập hoặc cung cấp thông tin; kiểm tra nguồn gửi và báo người lớn khi cần."
-            },
-            {
-                  "question": "Để hạn chế tác động tiêu cực của công nghệ số đến sức khỏe, em nên",
-                  "options": [
-                        "sử dụng thiết bị liên tục để quen mắt.",
-                        "bỏ qua thời gian nghỉ ngơi.",
-                        "không tham gia hoạt động ngoài trời.",
-                        "sắp xếp thời gian sử dụng hợp lý, nghỉ giải lao và vận động."
-                  ],
-                  "answer": 3,
-                  "explanation": "Đáp án đúng là D: sắp xếp thời gian sử dụng hợp lý, nghỉ giải lao và vận động."
-            },
-            {
-                  "question": "Khi tham gia diễn đàn trực tuyến, cách ứng xử nào phù hợp?",
-                  "options": [
-                        "Tôn trọng ý kiến khác biệt và trao đổi bằng ngôn ngữ lịch sự.",
-                        "Đăng thông tin cá nhân của người bất đồng.",
-                        "Dùng tài khoản người khác để bình luận.",
-                        "Phát tán nội dung chưa rõ nguồn gốc."
-                  ],
-                  "answer": 0,
-                  "explanation": "Đáp án đúng là A: Tôn trọng ý kiến khác biệt và trao đổi bằng ngôn ngữ lịch sự."
-            },
-            {
-                  "question": "Ví dụ nào sau đây thể hiện đúng việc sử dụng phần mềm mô phỏng?",
-                  "options": [
-                        "Dùng phần mềm soạn thảo để viết một bài văn.",
-                        "Dùng phần mềm mô phỏng để quan sát sự chuyển động của các hành tinh.",
-                        "Dùng trình duyệt để tìm kiếm một bài hát.",
-                        "Dùng phần mềm trình chiếu để gõ một đoạn văn bản."
-                  ],
-                  "answer": 1,
-                  "explanation": "Đáp án đúng là B: Dùng phần mềm mô phỏng để quan sát sự chuyển động của các hành tinh."
-            },
-            {
-                  "question": "Một học sinh lấy ảnh của bạn trong lớp, ghép vào nội dung chế giễu rồi đăng lên mạng xã hội. Hành vi này có thể gây ra hậu quả nào?",
-                  "options": [
-                        "Không ảnh hưởng vì chỉ diễn ra trên môi trường mạng.",
-                        "Xâm phạm quyền riêng tư, danh dự và có thể vi phạm pháp luật.",
-                        "Chỉ là trò đùa nên người đăng không cần chịu trách nhiệm.",
-                        "Giúp mọi người biết thêm thông tin về bạn đó."
-                  ],
-                  "answer": 1,
-                  "explanation": "Đáp án đúng là B: Xâm phạm quyền riêng tư, danh dự và có thể vi phạm pháp luật."
-            },
-            {
-                  "question": "Trong mô phỏng một thí nghiệm khoa học, việc lặp lại thí nghiệm với các điều kiện khác nhau giúp",
-                  "options": [
-                        "trang trí giao diện phần mềm.",
-                        "khảo sát và so sánh kết quả trong từng điều kiện.",
-                        "xóa bỏ vai trò của người học.",
-                        "đảm bảo mọi kết quả đều giống nhau."
-                  ],
-                  "answer": 1,
-                  "explanation": "Đáp án đúng là B: khảo sát và so sánh kết quả trong từng điều kiện."
-            },
-            {
-                  "question": "Phần mềm mô phỏng được dùng để",
-                  "options": [
-                        "chỉ lưu trữ dữ liệu văn bản.",
-                        "chỉ kết nối các máy tính.",
-                        "mô tả, tái hiện một sự vật, hiện tượng hoặc quá trình.",
-                        "thay thế hệ điều hành."
-                  ],
-                  "answer": 2,
-                  "explanation": "Đáp án đúng là C: mô tả, tái hiện một sự vật, hiện tượng hoặc quá trình."
-            },
-            {
-                  "question": "Phần mềm mô phỏng là phần mềm được tạo ra chủ yếu nhằm mục đích nào?",
-                  "options": [
-                        "Mô tả hoặc tái hiện hoạt động của một sự vật, hiện tượng hay quá trình.",
-                        "Thay thế hoàn toàn mọi hoạt động thực hành trong đời sống.",
-                        "Chỉ dùng để lưu trữ và quản lý văn bản.",
-                        "Chỉ dùng để kết nối máy tính với Internet."
-                  ],
-                  "answer": 0,
-                  "explanation": "Đáp án đúng là A: Mô tả hoặc tái hiện hoạt động của một sự vật, hiện tượng hay quá trình."
-            },
-            {
-                  "question": "Một ví dụ về mô phỏng trong học tập là",
-                  "options": [
-                        "tạo thư mục lưu bài tập.",
-                        "soạn thư mời họp lớp.",
-                        "quan sát hoạt động của cơ cấu máy trong mô hình ảo.",
-                        "định dạng trang văn bản."
-                  ],
-                  "answer": 2,
-                  "explanation": "Đáp án đúng là C: quan sát hoạt động của cơ cấu máy trong mô hình ảo."
-            },
-            {
-                  "question": "Mô phỏng bằng máy tính có thể giúp con người khám phá tri thức vì",
-                  "options": [
-                        "cho phép quan sát và thử nghiệm các tình huống khó thực hiện trực tiếp.",
-                        "không cần xây dựng mô hình.",
-                        "luôn đưa ra kết luận đúng trong mọi trường hợp.",
-                        "không phụ thuộc dữ liệu đầu vào."
-                  ],
-                  "answer": 0,
-                  "explanation": "Đáp án đúng là A: cho phép quan sát và thử nghiệm các tình huống khó thực hiện trực tiếp."
-            },
-            {
-                  "question": "Trong phần mềm mô phỏng, dữ liệu đầu vào thường được sử dụng để",
-                  "options": [
-                        "trang trí màn hình.",
-                        "thiết lập điều kiện hoặc thông số cho quá trình mô phỏng.",
-                        "xóa kết quả đã quan sát.",
-                        "đổi tên người sử dụng."
-                  ],
-                  "answer": 1,
-                  "explanation": "Đáp án đúng là B: thiết lập điều kiện hoặc thông số cho quá trình mô phỏng."
-            },
-            {
-                  "question": "Ưu điểm nào sau đây phù hợp với phần mềm mô phỏng?",
-                  "options": [
-                        "Có thể thử nhiều tình huống mà không phải tạo ra toàn bộ điều kiện thực tế.",
-                        "Luôn phản ánh chính xác tuyệt đối mọi chi tiết của thế giới thực.",
-                        "Không cần kiến thức nền để hiểu kết quả.",
-                        "Chỉ sử dụng được khi không có dữ liệu."
-                  ],
-                  "answer": 0,
-                  "explanation": "Đáp án đúng là A: Có thể thử nhiều tình huống mà không phải tạo ra toàn bộ điều kiện thực tế."
-            },
-            {
-                  "question": "Muốn đánh giá kết quả mô phỏng một cách hợp lý, học sinh cần",
-                  "options": [
-                        "tin mọi kết quả mà phần mềm đưa ra.",
-                        "xem xét mô hình, dữ liệu và giả thiết được sử dụng.",
-                        "bỏ qua điều kiện ban đầu.",
-                        "chỉ chọn kết quả trùng với dự đoán."
-                  ],
-                  "answer": 1,
-                  "explanation": "Đáp án đúng là B: xem xét mô hình, dữ liệu và giả thiết được sử dụng."
-            },
-            {
-                  "question": "Khi sử dụng mô phỏng để học về hệ Mặt Trời, cách học nào hiệu quả hơn?",
-                  "options": [
-                        "Chỉ mở phần mềm rồi để chạy.",
-                        "Thay đổi ngẫu nhiên mọi thông số.",
-                        "Đặt câu hỏi, quan sát có mục đích và ghi lại nhận xét.",
-                        "Không cần liên hệ với kiến thức trong sách."
-                  ],
-                  "answer": 2,
-                  "explanation": "Đáp án đúng là C: Đặt câu hỏi, quan sát có mục đích và ghi lại nhận xét."
-            },
-            {
-                  "question": "Để tìm hiểu tác động của một yếu tố trong mô phỏng, cách làm khoa học là",
-                  "options": [
-                        "thay đổi nhiều yếu tố cùng lúc.",
-                        "chỉ quan sát một lần rồi kết luận.",
-                        "bỏ qua việc ghi chép.",
-                        "thay đổi lần lượt yếu tố cần khảo sát và so sánh kết quả."
-                  ],
-                  "answer": 3,
-                  "explanation": "Đáp án đúng là D: thay đổi lần lượt yếu tố cần khảo sát và so sánh kết quả."
-            },
-            {
-                  "question": "Mô phỏng bằng máy tính có thể giúp con người khám phá tri thức vì phần mềm có khả năng nào?",
-                  "options": [
-                        "Chỉ hiển thị những hình ảnh tĩnh đã lưu sẵn.",
-                        "Tái hiện hiện tượng và cho phép quan sát sự thay đổi của các yếu tố.",
-                        "Tự động đưa ra mọi kết luận mà không cần người dùng quan sát.",
-                        "Loại bỏ hoàn toàn nhu cầu tìm hiểu kiến thức thực tế."
-                  ],
-                  "answer": 1,
-                  "explanation": "Đáp án đúng là B: Tái hiện hiện tượng và cho phép quan sát sự thay đổi của các yếu tố."
-            },
-            {
-                  "question": "Ưu điểm phù hợp của phần mềm mô phỏng khi nghiên cứu một hiện tượng khó quan sát trực tiếp là gì?",
-                  "options": [
-                        "Luôn cho kết quả giống hoàn toàn mọi tình huống thực tế.",
-                        "Không cần thiết lập hay lựa chọn thông số.",
-                        "Giúp quan sát quá trình, kể cả khi hiện tượng diễn ra nhanh, chậm hoặc khó tiếp cận.",
-                        "Chỉ cung cấp kết quả dưới dạng văn bản."
-                  ],
-                  "answer": 2,
-                  "explanation": "Đáp án đúng là C: Giúp quan sát quá trình, kể cả khi hiện tượng diễn ra nhanh, chậm hoặc khó tiếp cận."
-            },
-            {
-                  "question": "Khi khai thác một phần mềm mô phỏng, người dùng thường có thể làm gì để tìm hiểu ảnh hưởng của một yếu tố?",
-                  "options": [
-                        "Xóa toàn bộ dữ liệu của máy tính.",
-                        "Tắt phần mềm ngay sau khi mở.",
-                        "Chỉ xem tên phần mềm mà không thao tác.",
-                        "Thay đổi thông số đầu vào và quan sát kết quả."
-                  ],
-                  "answer": 3,
-                  "explanation": "Đáp án đúng là D: Thay đổi thông số đầu vào và quan sát kết quả."
-            },
-            {
-                  "question": "Kết quả thu được từ phần mềm mô phỏng cần được hiểu như thế nào?",
-                  "options": [
-                        "Luôn chính xác tuyệt đối trong mọi điều kiện.",
-                        "Chỉ có giá trị khi được in ra giấy.",
-                        "Không phụ thuộc vào mô hình và các giả thiết được xây dựng.",
-                        "Phụ thuộc vào mô hình, dữ liệu và các giả thiết của phần mềm."
-                  ],
-                  "answer": 3,
-                  "explanation": "Đáp án đúng là D: Phụ thuộc vào mô hình, dữ liệu và các giả thiết của phần mềm."
-            },
-            {
-                  "question": "Trong học tập, phần mềm mô phỏng có thể hỗ trợ học sinh như thế nào?",
-                  "options": [
-                        "Không cần đọc tài liệu hoặc trao đổi với giáo viên.",
-                        "Quan sát, thử nghiệm và tìm hiểu các hiện tượng trong môi trường mô phỏng.",
-                        "Chỉ dùng để giải trí, không có giá trị học tập.",
-                        "Thay thế hoàn toàn việc suy nghĩ và rút ra kết luận."
-                  ],
-                  "answer": 1,
-                  "explanation": "Đáp án đúng là B: Quan sát, thử nghiệm và tìm hiểu các hiện tượng trong môi trường mô phỏng."
-            },
-            {
-                  "question": "Khi sử dụng phần mềm mô phỏng, thao tác nào giúp việc tìm hiểu có hệ thống hơn?",
-                  "options": [
-                        "Thay đổi đồng thời tất cả thông số mà không ghi lại kết quả.",
-                        "Chỉ chọn kết quả mình mong muốn.",
-                        "Thực hiện từng thay đổi, quan sát và so sánh kết quả.",
-                        "Không cần quan tâm các hướng dẫn sử dụng."
-                  ],
-                  "answer": 2,
-                  "explanation": "Đáp án đúng là C: Thực hiện từng thay đổi, quan sát và so sánh kết quả."
-            },
-            {
-                  "question": "Nhận định nào sau đây đúng về vai trò của mô phỏng trong giải quyết vấn đề?",
-                  "options": [
-                        "Mô phỏng giúp thử nghiệm các phương án trong môi trường an toàn trước khi áp dụng thực tế.",
-                        "Mô phỏng luôn thay thế được mọi thí nghiệm thực tế.",
-                        "Mô phỏng chỉ có ích đối với các môn khoa học tự nhiên.",
-                        "Mô phỏng không hỗ trợ việc dự đoán hay kiểm tra giả thuyết."
-                  ],
-                  "answer": 0,
-                  "explanation": "Đáp án đúng là A: Mô phỏng giúp thử nghiệm các phương án trong môi trường an toàn trước khi áp dụng thực tế."
-            },
-            {
-                  "question": "Khi khai thác phần mềm mô phỏng, thao tác nào thường giúp người học tìm hiểu sâu hơn?",
-                  "options": [
-                        "Thay đổi một số tham số và quan sát sự thay đổi của kết quả.",
-                        "Đóng phần mềm trước khi quan sát.",
-                        "Chỉ đọc tên các nút lệnh.",
-                        "Bỏ qua các hướng dẫn sử dụng."
-                  ],
-                  "answer": 0,
-                  "explanation": "Đáp án đúng là A: Thay đổi một số tham số và quan sát sự thay đổi của kết quả."
-            },
-            {
-                  "question": "Kết quả mô phỏng có thể khác thực tế vì",
-                  "options": [
-                        "chỉ ghi nhớ tên các nút lệnh.",
-                        "máy tính không thể hiển thị hình ảnh.",
-                        "mô hình và dữ liệu đầu vào có những giả thiết, giới hạn nhất định.",
-                        "mọi hiện tượng đều không thể mô tả.",
-                        "người dùng luôn thao tác sai."
-                  ],
-                  "answer": 1,
-                  "explanation": "Đáp án đúng là B: máy tính không thể hiển thị hình ảnh."
-            },
-            {
-                  "question": "Trong học tập, mô phỏng giúp học sinh hình thành hiểu biết bằng cách nào?",
-                  "options": [
-                        "Ghi nhớ máy móc các công thức có sẵn.",
-			"Sao chép kết quả mà không cần quan sát.",
-                        "Quan sát, thử nghiệm và rút ra nhận xét từ hiện tượng được tái hiện.",
-                        "Không cần đối chiếu với kiến thức đã học."
-                  ],
-                  "answer": 2,
-                  "explanation": "Đáp án đúng là C: Không cần đối chiếu với kiến thức đã học."
-            },
-            {
-                  "question": "Muốn so sánh ảnh hưởng của hai giá trị khác nhau của cùng một thông số, em nên",
-                  "options": [
-                        "thay đổi tất cả thông số cùng lúc.",
-                        "chỉ ghi lại kết quả mình thích.",
-                        "giữ các yếu tố khác ổn định, lần lượt thay đổi thông số cần khảo sát.",
-                        "giữ các yếu tố khác ổn định, lần lượt thay đổi thông số cần khảo sát, quan sát kết quả."
-                  ],
-                  "answer": 3,
-                  "explanation": "Đáp án đúng là D: giữ các yếu tố khác ổn định, lần lượt thay đổi thông số cần khảo sát, quan sát kết quả."
-            }
-      ],
-      "essay": [
-            {
-                  "question": "Câu 33. Giới thiệu hoạt động bảo vệ môi trường tại trường (hình ảnh & video)",
-                  "sampleAnswer": "• Cách sử dụng trong sản phẩm chung:\n- Hình ảnh: Dùng làm ảnh bìa, ảnh minh họa đối chứng (trước - sau dọn vệ sinh, phân loại rác), ảnh infographic/biểu đồ ngắn gọn đặt cạnh các ý chính để người xem dừng mắt lâu và ghi nhớ số liệu.\n- Video: Dùng các đoạn clip ngắn (khoảng 30–90 giây) quay cảnh học sinh thu gom rác, trồng cây, phỏng vấn nhanh thầy cô/bạn bè hoặc tua nhanh quá trình làm sạch sân trường; lồng phụ đề và nhạc nền vừa phải.\n- Nguyên tắc đồng bộ: Đảm bảo bản quyền/xin phép khi quay chụp người khác, ghi chú thích rõ ràng, không chèn quá nhiều hiệu ứng làm rối nội dung.\n• Vai trò giúp người xem hiểu nội dung:\n- Hình ảnh giúp cụ thể hóa khái niệm trừu tượng, tạo sự so sánh trực quan và làm nổi bật thông điệp cốt lõi.\n- Video truyền tải diễn biến theo thời gian, cảm xúc và hành động thực tế, giúp người xem dễ đồng cảm và hình dung cách thực hiện ngoài đời sống."
-            },
-            {
-                  "question": "Câu 34. Kết hợp sơ đồ tư duy với bài trình chiếu để báo cáo dự án học tập",
-                  "sampleAnswer": "• Cách đề xuất:\n- Dùng sơ đồ tư duy làm \"bản đồ tổng quan\" để xác định cấu trúc, nhánh chính, nhánh phụ và mối liên hệ nhân - quả.\n- Dùng bài trình chiếu (slide) để triển khai chi tiết từng nhánh với minh chứng (bảng số liệu, ảnh, video, kết luận).\n• Ví dụ tổ chức ý chính và trang trình chiếu (dự án \"Giảm rác thải nhựa\"):\n- Nhánh sơ đồ tư duy: (1) Thực trạng -> (2) Nguyên nhân -> (3) Giải pháp -> (4) Kết quả & Kiến nghị.\n- Slide 1: Tiêu đề & thành viên.\n- Slide 2: Chèn sơ đồ tư duy tổng thể để giới thiệu bố cục báo cáo.\n- Slide 3–4: Chi tiết nhánh (1) và (2) kèm ảnh khảo sát.\n- Slide 5–6: Chi tiết nhánh (3) và (4) kèm bảng/biểu đồ.\n- Slide 7: Thu nhỏ lại sơ đồ tư duy (đánh dấu các điểm đã hoàn thành) để tổng kết."
-            },
-            {
-                  "question": "Câu 35. Chuyển các nhánh chính của sơ đồ tư duy thành nội dung trình chiếu",
-                  "sampleAnswer": "• Cách kết hợp: Giữ nguyên tên các nhánh chính làm khung điều hướng cho bài trình chiếu; mỗi nhánh chính chuyển thành 1 cụm slide (1 slide tổng hợp ý nhánh + các slide minh họa chi tiết), các nhánh con trở thành gạch đầu dòng ngắn hoặc thẻ thông tin.\n• Ví dụ minh họa (chủ đề \"An toàn trên không gian mạng\"):\n- Nhánh 1 – Nguy cơ: Slide 2: Lừa đảo, bắt nạt mạng, lộ thông tin cá nhân (kèm ví dụ tình huống).\n- Nhánh 2 – Bảo vệ tài khoản: Slide 3: Mật khẩu mạnh, xác thực 2 yếu tố, không bấm link lạ.\n- Nhánh 3 – Ứng xử văn minh: Slide 4: Tôn trọng bản quyền, kiểm chứng trước khi chia sẻ, báo cáo nội dung xấu."
-            },
-            {
-                  "question": "Câu 36. Dự án giới thiệu nghề truyền thống ở địa phương (hình ảnh & video)",
-                  "sampleAnswer": "• Cách đề xuất sử dụng:\n- Hình ảnh: Chụp cận cảnh nguyên liệu, dụng cụ, sản phẩm hoàn thiện và chân dung nghệ nhân; gắn chú thích tên gọi, nguồn gốc.\n- Video: Quay quy trình thao tác tay liên tục của nghệ nhân, âm thanh đặc trưng của nghề và lời chia sẻ về việc giữ nghề.\n• Mục đích từng loại tư liệu:\n- Hình ảnh: Làm rõ chi tiết cấu tạo, thẩm mỹ sản phẩm và dễ in ấn/trưng bày trên poster hoặc slide tĩnh.\n- Video: Thể hiện kỹ thuật, nhịp điệu thao tác và giá trị văn hóa sống động mà ảnh tĩnh khó diễn tả hết."
-            },
-            {
-                  "question": "Câu 37. Kết hợp bài trình chiếu và sơ đồ tư duy khi báo cáo trước lớp",
-                  "sampleAnswer": "• Cách thực hiện: Mở đầu bằng sơ đồ tư duy toàn cảnh để người nghe nắm khung; khi chuyển sang từng phần, nhắc lại vị trí nhánh đang nói (hoặc đặt góc nhỏ sơ đồ có tô sáng nhánh hiện tại); kết thúc bằng sơ đồ tổng kết để chốt mối liên hệ giữa các ý.\n• Ví dụ cụ thể (báo cáo \"Chuyển đổi số trong học tập\"): Vừa trình bày slide về Sổ tay điện tử vừa chỉ vào nhánh Công cụ hỗ trợ trên sơ đồ để người nghe thấy sự liên kết với nhánh Tự học và Quản lý thời gian."
-            },
-            {
-                  "question": "Câu 38. Gợi ý ôn tập kiến thức trọng tâm",
-                  "sampleAnswer": "• Chủ đề 3 – Bài 4 (Đạo đức, pháp luật và văn hóa trong môi trường số): Nhận diện hành vi vi phạm bản quyền/quyền riêng tư, ứng xử có trách nhiệm, phòng tránh rủi ro và tác động sức khỏe khi dùng thiết bị số.\n• Chủ đề 4 – Các bài 5, 6, 7, 8 (Ứng dụng tin học / giải quyết vấn đề với sự trợ giúp của máy tính & phần mềm mô phỏng):\n- Hiểu bản chất, ưu/nhược điểm và cách khai thác phần mềm mô phỏng (thiết lập thông số, thay đổi từng yếu tố, đánh giá kết quả dựa trên giả thiết).\n- Biết phối hợp sơ đồ tư duy, bài trình chiếu, hình ảnh và video trong xây dựng, báo cáo sản phẩm số."
-            },
-            {
-                  "question": "Câu 39. Tổng hợp & vận dụng kiến thức cuối kỳ I Tin học 9",
-                  "sampleAnswer": "Học sinh hệ thống lại toàn bộ quy trình xây dựng và báo cáo sản phẩm số (từ xác định mục tiêu, lập sơ đồ tư duy, lựa chọn hình ảnh/video minh họa phù hợp đến thiết kế slide thuyết trình) và áp dụng quy tắc an toàn, bản quyền, ứng xử văn minh trên không gian mạng."
-            }
-      ]
-};
+            "badge": "LUYỆN TẬP • KHTN (HÓA)",
+            "title": "Ôn tập cuối kì I - KHTN 9",
+            "subtitle": "Trung Tâm Tin học Long Vân",
+            "durationMinutes": 60,
+            "mcq": [
+                  {
+                        "question": "Phát biểu nào sau đây đúng về hợp chất hữu cơ và hóa học hữu cơ?",
+                        "options": [
+                              "Hợp chất hữu cơ là hợp chất của carbon, trừ một số hợp chất như CO, CO2, muối carbonate,...; hóa học hữu cơ là ngành hóa học chuyên nghiên cứu các hợp chất hữu cơ.",
+                              "Hợp chất hữu cơ là các hợp chất có chứa carbon; hóa học hữu cơ nghiên cứu các hợp chất vô cơ.",
+                              "Hợp chất hữu cơ gồm hai nguyên tố carbon, hydrogen; hóa học hữu cơ nghiên cứu các kim loại.",
+                              "Hợp chất hữu cơ là hợp chất có trong cơ thể sinh vật; hóa học hữu cơ nghiên cứu các chất vô cơ."
+                        ],
+                        "answer": 0,
+                        "explanation": "Đáp án đúng là A."
+                  },
+                  {
+                        "question": "Đâu là tính chất vật lí cơ bản của methane?",
+                        "options": [
+                              "Chất lỏng, không màu, tan nhiều trong nước.",
+                              "Chất khí, không màu, tan nhiều trong nước.",
+                              "Chất khí, không màu, không mùi, nhẹ hơn không khí, ít tan trong nước.",
+                              "Chất khí, không màu, không mùi, nặng hơn không khí, tan nhiều trong nước."
+                        ],
+                        "answer": 2,
+                        "explanation": "Đáp án đúng là C."
+                  },
+                  {
+                        "question": "Hợp chất nào sau đây là alkene?",
+                        "options": [
+                              "Propane.",
+                              "Butane.",
+                              "Methane.",
+                              "Ethylene."
+                        ],
+                        "answer": 3,
+                        "explanation": "Đáp án đúng là D."
+                  },
+                  {
+                        "question": "Dựa vào trạng thái người ta chia nhiên liệu thành bao nhiêu loại?",
+                        "options": [
+                              "2.",
+                              "3.",
+                              "4.",
+                              "5."
+                        ],
+                        "answer": 1,
+                        "explanation": "Đáp án đúng là B."
+                  },
+                  {
+                        "question": "Công thức phân tử và công thức cấu tạo thu gọn của ethylic alcohol lần lượt là:",
+                        "options": [
+                              "C2H4 và CH2=CH2.",
+                              "C2H6O và CH3–O–CH3.",
+                              "C2H6O và CH3–CH2–OH.",
+                              "C2H4O2 và CH3–COOH."
+                        ],
+                        "answer": 2,
+                        "explanation": "Đáp án đúng là C."
+                  },
+                  {
+                        "question": "Trứng là loại thực phẩm chứa nhiều",
+                        "options": [
+                              "protein.",
+                              "glucose và saccharose.",
+                              "tinh bột.",
+                              "chất béo."
+                        ],
+                        "answer": 0,
+                        "explanation": "Đáp án đúng là A."
+                  },
+                  {
+                        "question": "Theo quy luật phân li của Mendel, mỗi tính trạng của cơ thể do một cặp nhân tố di truyền (allele) quy định. Khi giảm phân hình thành giao tử, các allele trong cặp:",
+                        "options": [
+                              "hòa trộn vào nhau để tạo ra kiểu hình trung gian.",
+                              "phân li đồng đều về các giao tử, mỗi giao tử chỉ chứa một nhân tố của cặp.",
+                              "giữ nguyên vẹn trong tế bào sinh dưỡng nhưng bị tiêu biến khi tạo giao tử.",
+                              "luôn đi cùng nhau về cùng một giao tử."
+                        ],
+                        "answer": 1,
+                        "explanation": "Đáp án đúng là B."
+                  },
+                  {
+                        "question": "Nucleic acid là đại phân tử sinh học, cấu tạo đa phân với các đơn phân là:",
+                        "options": [
+                              "amino acid.",
+                              "nucleotide.",
+                              "đường glucose.",
+                              "glycerol."
+                        ],
+                        "answer": 1,
+                        "explanation": "Đáp án đúng là B."
+                  },
+                  {
+                        "question": "Loại nucleotide có ở RNA và không có ở DNA là",
+                        "options": [
+                              "adenine.",
+                              "cytosine.",
+                              "uracil.",
+                              "guanine."
+                        ],
+                        "answer": 2,
+                        "explanation": "Đáp án đúng là C."
+                  },
+                  {
+                        "question": "Trong 64 bộ ba có bao nhiêu bộ ba mã hóa cho 20 loại amino acid?",
+                        "options": [
+                              "61.",
+                              "62.",
+                              "63.",
+                              "64."
+                        ],
+                        "answer": 2,
+                        "explanation": "Đáp án đúng là C."
+                  },
+                  {
+                        "question": "Đâu là công thức tính động năng của một vật?",
+                        "options": [
+                              "Wđ = (1/2)m · v²",
+                              "Wđ = (1/2)mv²",
+                              "W = Ph",
+                              "Wđ = (1/2)m + v²"
+                        ],
+                        "answer": 1,
+                        "explanation": "Đáp án đúng là B."
+                  },
+                  {
+                        "question": "Cơ năng của một vật là",
+                        "options": [
+                              "tổng động năng và thế năng của vật.",
+                              "tổng khối lượng và vận tốc của vật.",
+                              "tích của động năng và thế năng của vật.",
+                              "hiệu giữa động năng và thế năng của vật."
+                        ],
+                        "answer": 0,
+                        "explanation": "Đáp án đúng là A."
+                  },
+                  {
+                        "question": "Đơn vị của công cơ học là",
+                        "options": [
+                              "jun (J).",
+                              "niutơn (N).",
+                              "mét (m).",
+                              "ampe (A)."
+                        ],
+                        "answer": 0,
+                        "explanation": "Đáp án đúng là A."
+                  },
+                  {
+                        "question": "Ánh sáng màu là gì?",
+                        "options": [
+                              "Là ánh sáng chỉ có màu trắng.",
+                              "Là ánh sáng không có màu sắc.",
+                              "Là ánh sáng có màu sắc xác định như đỏ, vàng, xanh, tím,...",
+                              "Là ánh sáng chỉ phát ra từ Mặt Trời."
+                        ],
+                        "answer": 2,
+                        "explanation": "Đáp án đúng là C."
+                  },
+                  {
+                        "question": "Nhiên liệu hoá thạch là:",
+                        "options": [
+                              "nguồn nhiên liệu tái tạo.",
+                              "chứa ít nhất 50% xác động và thực vật.",
+                              "chỉ bao gồm dầu mỏ, than đá.",
+                              "nhiên liệu hình thành từ xác sinh vật bị chôn vùi và biến đổi hàng triệu năm trước."
+                        ],
+                        "answer": 3,
+                        "explanation": "Đáp án đúng là D."
+                  },
+                  {
+                        "question": "Ưu điểm nổi bật của năng lượng Mặt Trời và năng lượng từ gió là gì?",
+                        "options": [
+                              "Có thể khai thác liên tục bất kể điều kiện thời tiết.",
+                              "Có khả năng tái tạo, ít gây ô nhiễm môi trường trong quá trình khai thác.",
+                              "Không cần thiết bị để chuyển hoá thành điện năng.",
+                              "Có trữ lượng vô hạn và dễ dàng khai thác ở mọi nơi."
+                        ],
+                        "answer": 1,
+                        "explanation": "Đáp án đúng là B."
+                  },
+                  {
+                        "question": "Dãy các chất nào sau đây đều là hydrocarbon?",
+                        "options": [
+                              "C2H6, C4H10, C2H4.",
+                              "C2H4, C2H2, C3H7Cl.",
+                              "C2H6O và CH2–CH2–OH.",
+                              "C2H6O2 và CH3–COOH."
+                        ],
+                        "answer": 0,
+                        "explanation": "Đáp án đúng là A."
+                  },
+                  {
+                        "question": "Đặc điểm nào sau đây là của hydrocarbon no?",
+                        "options": [
+                              "Chỉ có liên kết đôi.",
+                              "Chỉ có liên kết đơn.",
+                              "Có ít nhất một vòng no.",
+                              "Có ít nhất một liên kết đôi."
+                        ],
+                        "answer": 1,
+                        "explanation": "Đáp án đúng là B."
+                  },
+                  {
+                        "question": "Công thức phân tử của ethylene là",
+                        "options": [
+                              "C2H4.",
+                              "C2H6.",
+                              "CH4.",
+                              "C2H2."
+                        ],
+                        "answer": 0,
+                        "explanation": "Đáp án đúng là A."
+                  },
+                  {
+                        "question": "Thành phần chủ yếu của khí thiên nhiên là",
+                        "options": [
+                              "CO2.",
+                              "H2O.",
+                              "CH4.",
+                              "NaCl."
+                        ],
+                        "answer": 2,
+                        "explanation": "Đáp án đúng là C."
+                  },
+                  {
+                        "question": "Công thức cấu tạo của ethylic alcohol là",
+                        "options": [
+                              "CH2–CH3–OH.",
+                              "CH3–O–CH3.",
+                              "CH2–CH2–CH2–OH.",
+                              "CH3–CH2–OH."
+                        ],
+                        "answer": 3,
+                        "explanation": "Đáp án đúng là D."
+                  },
+                  {
+                        "question": "Các phân tử protein đều phải có chứa nguyên tố",
+                        "options": [
+                              "carbon, hydrogen.",
+                              "carbon, oxygen.",
+                              "carbon, hydrogen, oxygen.",
+                              "carbon, hydrogen, oxygen, nitrogen."
+                        ],
+                        "answer": 3,
+                        "explanation": "Đáp án đúng là D."
+                  },
+                  {
+                        "question": "Trong thí nghiệm lai 1 cặp tính trạng của Mendel, tỉ lệ kiểu hình thu được ở thế hệ F2 xấp xỉ là:",
+                        "options": [
+                              "1 trội : 1 lặn.",
+                              "3 trội : 1 lặn.",
+                              "1 : 2 : 1.",
+                              "9 : 3 : 3 : 1."
+                        ],
+                        "answer": 1,
+                        "explanation": "Đáp án đúng là B."
+                  },
+                  {
+                        "question": "Tên gọi đầy đủ của phân tử RNA là",
+                        "options": [
+                              "ribonucleic acid.",
+                              "deoxyribonucleic acid.",
+                              "amino acid.",
+                              "nucleotide."
+                        ],
+                        "answer": 0,
+                        "explanation": "Đáp án đúng là A."
+                  },
+                  {
+                        "question": "Chức năng chủ yếu của DNA là gì?",
+                        "options": [
+                              "Vận chuyển các chất dinh dưỡng trong tế bào.",
+                              "Tham gia trực tiếp vào quá trình tổng hợp lipid.",
+                              "Cung cấp năng lượng cho mọi hoạt động sống của tế bào.",
+                              "Lưu giữ, bảo quản và truyền đạt thông tin di truyền."
+                        ],
+                        "answer": 3,
+                        "explanation": "Đáp án đúng là D."
+                  },
+                  {
+                        "question": "Sơ đồ nào sau đây thể hiện đúng mối quan hệ từ gene đến tính trạng?",
+                        "options": [
+                              "DNA (gene) → protein → mRNA → tính trạng.",
+                              "Protein → mRNA → DNA (gene) → tính trạng.",
+                              "DNA (gene) → mRNA → protein → tính trạng.",
+                              "mRNA → DNA (gene) → tính trạng → protein."
+                        ],
+                        "answer": 2,
+                        "explanation": "Đáp án đúng là C."
+                  },
+                  {
+                        "question": "Động năng của vật phụ thuộc vào yếu tố nào sau đây?",
+                        "options": [
+                              "Khối lượng.",
+                              "Vận tốc của vật.",
+                              "Khối lượng và chất làm vật.",
+                              "Khối lượng và vận tốc của vật."
+                        ],
+                        "answer": 3,
+                        "explanation": "Đáp án đúng là D."
+                  },
+                  {
+                        "question": "Trong các trường hợp sau, trường hợp nào vật có cả động năng và thế năng? (Chọn một thế năng tại mặt đất).",
+                        "options": [
+                              "Một máy bay đang chuyển động trên đường băng của sân bay.",
+                              "Một ô tô đang đỗ trong bến xe.",
+                              "Một máy bay đang bay trên cao.",
+                              "Một ô tô đang chuyển động trên đường."
+                        ],
+                        "answer": 2,
+                        "explanation": "Đáp án đúng là C."
+                  },
+                  {
+                        "question": "Đơn vị nào dưới đây là đơn vị của công suất?",
+                        "options": [
+                              "N.",
+                              "W.",
+                              "J.s.",
+                              "J."
+                        ],
+                        "answer": 1,
+                        "explanation": "Đáp án đúng là B."
+                  },
+                  {
+                        "question": "Một tia sáng Mặt Trời truyền qua một lăng kính sẽ cho tia ló",
+                        "options": [
+                              "bị tách ra thành nhiều tia sáng có màu khác nhau.",
+                              "vẫn là một tia sáng trắng.",
+                              "bị tách ra nhiều thành tia sáng trắng.",
+                              "là một tia sáng trắng có viền màu."
+                        ],
+                        "answer": 0,
+                        "explanation": "Đáp án đúng là A."
+                  },
+                  {
+                        "question": "Năng lượng hóa thạch được tạo nên từ:",
+                        "options": [
+                              "Nguồn nhiên liệu tái tạo.",
+                              "Đá chứa ít nhất 50% xác động và thực vật.",
+                              "Chỉ bao gồm dầu mỏ và than đá.",
+                              "Việc phân hủy xác các vật sống qua hàng triệu năm."
+                        ],
+                        "answer": 3,
+                        "explanation": "Đáp án đúng là D."
+                  },
+                  {
+                        "question": "Nguồn năng lượng nào dưới đây là nguồn năng lượng không tái tạo?",
+                        "options": [
+                              "Mặt Trời.",
+                              "Nước.",
+                              "Gió.",
+                              "Dầu."
+                        ],
+                        "answer": 3,
+                        "explanation": "Đáp án đúng là D."
+                  },
+                  {
+                        "question": "Phát biểu nào sau đây đúng về hợp chất hữu cơ và hóa học hữu cơ?",
+                        "options": [
+                              "Hợp chất hữu cơ là hợp chất của carbon, trừ một số hợp chất như CO, CO2, muối carbonate,...; hóa học hữu cơ là ngành hóa học chuyên nghiên cứu các hợp chất hữu cơ.",
+                              "Hợp chất hữu cơ là tất cả các hợp chất có chứa carbon; hóa học hữu cơ nghiên cứu các hợp chất vô cơ.",
+                              "Hợp chất hữu cơ gồm hai nguyên tố carbon, hydrogen; hóa học hữu cơ nghiên cứu các kim loại.",
+                              "Hợp chất hữu cơ là hợp chất có trong cơ thể sinh vật; hóa học hữu cơ nghiên cứu các chất vô cơ."
+                        ],
+                        "answer": 0,
+                        "explanation": "Đáp án đúng là A."
+                  },
+                  {
+                        "question": "Ứng dụng phổ biến của alkane trong thực tiễn là gì?",
+                        "options": [
+                              "Làm nguyên liệu sản xuất phân bón hóa học.",
+                              "Làm nhiên liệu trong đun nấu và vận hành động cơ.",
+                              "Làm nguyên liệu sản xuất muối ăn.",
+                              "Làm chất dẫn điện trong các thiết bị điện."
+                        ],
+                        "answer": 1,
+                        "explanation": "Đáp án đúng là B."
+                  },
+                  {
+                        "question": "Alkene là gì?",
+                        "options": [
+                              "Hydrocarbon mạch hở, trong phân tử có một liên kết đôi C=C.",
+                              "Hydrocarbon mạch hở, trong phân tử chỉ có liên kết đơn C–C.",
+                              "Hydrocarbon mạch vòng, trong phân tử có liên kết đôi C=C.",
+                              "Hydrocarbon mạch hở, trong phân tử có một liên kết ba C≡C."
+                        ],
+                        "answer": 0,
+                        "explanation": "Đáp án đúng là A."
+                  },
+                  {
+                        "question": "Phát biểu nào sau đây đúng về khí thiên nhiên và khí mỏ dầu?",
+                        "options": [
+                              "Khí thiên nhiên và khí mỏ dầu đều có thành phần chủ yếu là oxygen.",
+                              "Khí thiên nhiên chỉ tồn tại trên mặt đất, còn khí mỏ dầu tồn tại trong nước biển.",
+                              "Khí thiên nhiên và khí mỏ dầu đều là chất lỏng ở điều kiện thường.",
+                              "Khí thiên nhiên tồn tại trong các mỏ khí dưới lòng đất, thành phần chủ yếu là methane; khí mỏ dầu thường có trong các mỏ dầu."
+                        ],
+                        "answer": 3,
+                        "explanation": "Đáp án đúng là D."
+                  },
+                  {
+                        "question": "Công thức phân tử và công thức cấu tạo thu gọn của ethylic alcohol lần lượt là:",
+                        "options": [
+                              "C2H4 và CH2=CH2.",
+                              "C2H6O và CH3–O–CH3.",
+                              "C2H6O và CH3–CH2–OH.",
+                              "C2H4O2 và CH3–COOH."
+                        ],
+                        "answer": 2,
+                        "explanation": "Đáp án đúng là C."
+                  },
+                  {
+                        "question": "Các amino acid trong phân tử protein liên kết với nhau bằng loại liên kết nào?",
+                        "options": [
+                              "Liên kết ion.",
+                              "Liên kết hydrogen.",
+                              "Liên kết peptide.",
+                              "Liên kết kim loại."
+                        ],
+                        "answer": 2,
+                        "explanation": "Đáp án đúng là C."
+                  },
+                  {
+                        "question": "Theo quy luật phân li của Mendel, mỗi cặp nhân tố di truyền phân li",
+                        "options": [
+                              "đồng đều về các giao tử trong quá trình hình thành giao tử.",
+                              "chỉ về một loại giao tử.",
+                              "sau khi thụ tinh.",
+                              "không phụ thuộc quá trình tạo giao tử."
+                        ],
+                        "answer": 0,
+                        "explanation": "Đáp án đúng là A."
+                  },
+                  {
+                        "question": "Bốn loại nucleotide cấu tạo nên DNA là",
+                        "options": [
+                              "A, T, G, C.",
+                              "A, U, G, C.",
+                              "A, T, U, G.",
+                              "T, U, G, C."
+                        ],
+                        "answer": 0,
+                        "explanation": "Đáp án đúng là A."
+                  },
+                  {
+                        "question": "Chức năng chủ yếu của DNA là gì?",
+                        "options": [
+                              "Vận chuyển các chất dinh dưỡng trong tế bào.",
+                              "Tham gia trực tiếp vào quá trình tổng hợp lipid.",
+                              "Cung cấp năng lượng cho mọi hoạt động sống của tế bào.",
+                              "Lưu giữ, bảo quản và truyền đạt thông tin di truyền."
+                        ],
+                        "answer": 3,
+                        "explanation": "Đáp án đúng là D."
+                  },
+                  {
+                        "question": "Sơ đồ nào sau đây thể hiện đúng mối quan hệ từ gene đến tính trạng?",
+                        "options": [
+                              "DNA (gene) → protein → mRNA → tính trạng.",
+                              "Protein → mRNA → DNA (gene) → tính trạng.",
+                              "DNA (gene) → mRNA → protein → tính trạng.",
+                              "mRNA → DNA (gene) → tính trạng → protein."
+                        ],
+                        "answer": 2,
+                        "explanation": "Đáp án đúng là C."
+                  }
+            ],
+            "essay": [
+                  {
+                        "question": "Câu 43. Một tia sáng từ môi trường 1 là nhựa trong suốt có chiết suất n1 = 1,49 sang môi trường 2 là không khí có chiết suất n2 = 1. Tính góc khúc xạ biết góc tới bằng 30°.",
+                        "sampleAnswer": "Áp dụng định luật khúc xạ ánh sáng: n1·sin(i) = n2·sin(r) ⇒ sin(r) = 1,49·sin(30°)/1 = 0,745 ⇒ r ≈ 48,16°."
+                  },
+                  {
+                        "question": "Câu 44. a) Khi chiếu một chùm ánh sáng Mặt Trời (ánh sáng trắng) qua một lăng kính thủy tinh, người ta thu được một dải màu liên tục trên màn chắn gồm các màu: đỏ, cam, vàng, lục, lam, chàm, tím. Giải thích tại sao? b) Khi chiếu ánh sáng trắng vào bông hoa màu đỏ, ta nhìn thấy màu đỏ; khi chiếu ánh sáng xanh lam vào bông hoa đó, ta thấy màu rất tối. Giải thích.",
+                        "sampleAnswer": "a) Ánh sáng Mặt Trời gồm nhiều ánh sáng màu khác nhau; qua lăng kính các màu bị khúc xạ và lệch khác nhau (đỏ lệch ít nhất, tím lệch nhiều nhất) → hiện tượng tán sắc ánh sáng.\nb) Hoa đỏ phản xạ ánh sáng đỏ (hấp thụ các màu khá\nc) nên dưới ánh sáng trắng có màu đỏ; dưới ánh sáng xanh lam, hoa hấp thụ phần lớn ánh sáng xanh lam và phản xạ rất ít nên trông rất tối."
+                  },
+                  {
+                        "question": "Câu 45. a) Viết phương trình hóa học xảy ra khi cho mẫu đá vôi vào dung dịch Acetic acid. b) Vì sao cần sử dụng hợp lí saccharose hằng ngày? c) Trong cây xanh, tinh bột và cellulose có vai trò như thế nào?",
+                        "sampleAnswer": "a) 2 CH3COOH + CaCO3 → (CH3COO)2Ca + CO2 + H2O.\nb) Ăn quá nhiều saccharose dễ tăng nguy cơ tiểu đường, béo phì, sâu răng.\nc) Tinh bột tích lũy và cung cấp năng lượng; cellulose là thành phần chính của tế bào thực vật, tạo bộ khung cây xanh."
+                  },
+                  {
+                        "question": "Câu 46. Vì sao cần phải đảm bảo đủ lượng Lipid cho cơ thể? Nên sử dụng chất béo như thế nào cho phù hợp?",
+                        "sampleAnswer": "Lipid cấu tạo màng tế bào, cung cấp năng lượng, ổn định thân nhiệt, hòa tan vitamin A, D, E... Nên dùng dầu thực vật, cá béo, hạt; hạn chế mỡ động vật, đồ chiên rán."
+                  },
+                  {
+                        "question": "Câu 47. a) Mô tả sơ lược quá trình tái bản của DNA. b) Giải thích cơ sở sự đa dạng màu hoa hồng.",
+                        "sampleAnswer": "a) DNA tháo xoắn, tách 2 mạch; mỗi mạch làm khuôn tổng hợp mạch mới theo nguyên tắc bổ sung (A–T, G–C), tạo 2 DNA con giống nhau và giống DNA mẹ.\nb) Do sự đa dạng trình tự nucleotide (allele/gen\ne) và tổ hợp di truyền qua sinh sản hữu tính."
+                  },
+                  {
+                        "question": "Câu 48. Chiếu tia sáng đơn sắc từ khối chất lỏng ra không khí với góc tới 40° thì góc khúc xạ là 60°. Tính chiết suất của chất lỏng (sin 40° ≈ 0,64; sin 60° ≈ 0,87).",
+                        "sampleAnswer": "n1·sin(40°) = n2·sin(60°) với n2 = 1 ⇒ n1 = sin(60°)/sin(40°) ≈ 0,87/0,64 ≈ 1,36."
+                  },
+                  {
+                        "question": "Câu 49. a) Hình nào trong Hình 7.7 chỉ đúng đường đi của tia sáng qua lăng kính đặt trong không khí? b) Khi thấy vật màu xanh, đỏ, trắng thì có ánh sáng màu nào truyền tới mắt?",
+                        "sampleAnswer": "a) Hình C.\nb) Có ánh sáng màu xanh, đỏ, trắng tương ứng truyền từ các vật đó vào mắt."
+                  },
+                  {
+                        "question": "Câu 50. a) Hoàn thành PTHH: CH3COOH + NaOH → ? b) Người mắc bệnh tiểu đường có nên ăn nhiều trái cây chín ngọt không? Giải thích. c) Ứng dụng của tinh bột và cellulose.",
+                        "sampleAnswer": "a) CH3COOH + NaOH → CH3COONa + H2O.\nb) Không nên, vì làm tăng glucose máu, bệnh nặng hơn.\nc) Tinh bột: lương thực, sản xuất ethylic alcohol...; Cellulose: làm giấy, gỗ xây dựng, vải sợi..."
+                  },
+                  {
+                        "question": "Câu 51. Học sinh thường xuyên ăn đồ chiên rán, ít vận động có thể gặp ảnh hưởng gì? Đề xuất 2 biện pháp thay đổi thói quen ăn uống.",
+                        "sampleAnswer": "Dễ dư thừa năng lượng, thừa cân, béo phì. Biện pháp: hạn chế đồ chiên rán/thức ăn nhanh; tăng rau xanh, trái cây và vận động thường xuyên."
+                  },
+                  {
+                        "question": "Câu 52. a) mRNA: -A-U-A-G-U-U-C-G-C-A- → mạch khuôn mẫu. b) Đột biến thay đổi trình tự nucleotide mạch khuôn ảnh hưởng thế nào đến chuỗi polypeptide và tính trạng?",
+                        "sampleAnswer": "a) Mạch khuôn: -T-A-T-C-A-A-G-C-G-T-.\nb) Có thể làm thay đổi trình tự amino acid (hoặc dừng sớm), làm thay đổi cấu trúc/chức năng protein và có thể biểu hiện thành tính trạng mới."
+                  }
+            ]
+      };
 
     function loadInitialData() {
       try {
@@ -1000,7 +1121,7 @@
 
     function renderAll() {
       document.getElementById('badgeText').textContent = quizData.badge || "LUYỆN TẬP • TIN HỌC";
-      document.getElementById('mainTitle').textContent = quizData.title || "HKI lớp 6 THĐ";
+      document.getElementById('mainTitle').textContent = quizData.title || "Ôn tập cuối kỳ I Khoa học tự nhiên 9 (Hóa)";
       document.getElementById('subTitle').textContent = quizData.subtitle || "";
 
       renderMcqSection();
